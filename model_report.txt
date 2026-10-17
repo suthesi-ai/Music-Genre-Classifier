@@ -1,0 +1,20 @@
+Training files: 799
+Testing files: 200
+Test accuracy: 0.6850
+
+              precision    recall  f1-score   support
+
+       blues       0.73      0.55      0.63        20
+   classical       0.90      0.95      0.93        20
+     country       0.57      0.65      0.60        20
+       disco       0.50      0.55      0.52        20
+      hiphop       0.56      0.75      0.64        20
+        jazz       0.81      0.85      0.83        20
+       metal       0.85      0.85      0.85        20
+         pop       0.80      0.80      0.80        20
+      reggae       0.62      0.50      0.56        20
+        rock       0.53      0.40      0.46        20
+
+    accuracy                           0.69       200
+   macro avg       0.69      0.69      0.68       200
+weighted avg       0.69      0.69      0.68       200
