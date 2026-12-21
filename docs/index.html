@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Music Intelligence Dashboard — a visual showcase for a GTZAN music genre classifier. Upload preview is available; predictions require a separately hosted Flask API.">
+  <title>Music Intelligence — Genre Classifier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/dashboard.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Music Intelligence overview"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>SONORA<small>MUSIC INTELLIGENCE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#analyzer"><span class="nav-icon">◉</span>Audio Analyzer</a>
+        <a class="nav-link" href="#predictions"><span class="nav-icon">✳</span>Genre Predictions</a>
+        <a class="nav-link" href="#analytics"><span class="nav-icon">◷</span>Dataset &amp; Analytics</a>
+        <a class="nav-link" href="#performance"><span class="nav-icon">⌁</span>Model Performance</a>
+        <a class="nav-link" href="#about"><span class="nav-icon">ⓘ</span>About Project</a>
+      </nav>
+      <div class="side-bottom"><div class="api-indicator"><span class="status-dot"></span><div><strong>Showcase mode</strong><small>Classifier API offline</small></div></div><div class="side-foot">BUILT FOR THE LOVE OF SOUND <span>♪</span></div></div>
+    </aside>
+    <main class="main" id="overview">
+      <header class="topbar"><button class="menu-button" id="menuButton" aria-label="Toggle navigation">☰</button><div class="crumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-right"><span class="top-status"><i></i> MODEL SHOWCASE</span><div class="avatar">S</div><div class="user-meta"><b>Suthesi</b><small>AI &amp; ML Engineer</small></div></div></header>
+      <div class="content">
+        <section class="welcome"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR SOUND, DECODED</div><h1>Music Intelligence<br><em>Dashboard</em></h1><p>Explore, analyze and classify music using machine learning.</p></div><div class="date-pill"><span class="live-pulse"></span> GTZAN · RANDOM FOREST <span class="pill-divider"></span> v1.0</div></section>
+        <section class="stats" aria-label="Project metrics">
+          <article class="stat-card"><div class="stat-head"><span>Music genres</span><span class="stat-icon cyan">♫</span></div><div class="stat-number">10</div><div class="stat-foot"><span class="mini-dots cyan-dots"></span>Distinct classes</div></article>
+          <article class="stat-card"><div class="stat-head"><span>Usable audio files</span><span class="stat-icon violet">▤</span></div><div class="stat-number">999</div><div class="stat-foot"><span class="mini-dots violet-dots"></span>GTZAN dataset</div></article>
+          <article class="stat-card"><div class="stat-head"><span>Extracted features</span><span class="stat-icon blue">⌘</span></div><div class="stat-number">70</div><div class="stat-foot"><span class="mini-dots blue-dots"></span>Per audio sample</div></article>
+          <article class="stat-card accent-card"><div class="stat-head"><span>Test accuracy</span><span class="stat-icon amber">↗</span></div><div class="stat-number">68.50<span class="unit">%</span></div><div class="stat-foot"><span class="accuracy-track"><i></i></span>200 held-out files</div></article>
+        </section>
+        <section class="section-block" id="analyzer"><div class="section-heading"><div><div class="eyebrow">01 / AUDIO WORKSPACE</div><h2>Audio analyzer</h2></div><span class="section-note"><span class="status-dot"></span> Ready for a local preview</span></div>
+          <div class="analyzer-grid">
+            <article class="panel upload-panel"><div class="panel-title"><div><span class="panel-kicker">INPUT SOURCE</span><h3>Bring a track into focus</h3></div><span class="round-icon">♫</span></div>
+              <label class="dropzone" id="dropzone" for="audioFile"><span class="upload-orbit"><span>↑</span></span><strong>Drop your audio here</strong><span class="drop-copy">or choose a WAV file from your device</span><span class="browse-button">Browse audio <b>↗</b></span><span class="file-limit">WAV format <i>·</i> Up to 20 MB</span></label>
+              <input id="audioFile" type="file" accept=".wav,audio/wav" hidden>
+              <div class="player" id="player" hidden><div class="track-cover"><span>♫</span></div><div class="track-details"><strong id="fileName">Selected audio</strong><small id="fileMeta">WAV · ready to preview</small><div class="waveform" id="waveform" aria-label="Audio waveform preview"></div></div><button class="play-button" id="playButton" aria-label="Play audio">▶</button><audio id="audio" preload="metadata"></audio></div>
+              <button class="analyze-button" id="analyzeButton" disabled>Analyze audio <span>↗</span></button>
+              <p class="showcase-note" id="showcaseNote">Prediction needs a separately hosted Flask API. This GitHub Pages showcase only previews audio.</p>
+            </article>
+            <article class="panel process-panel"><div class="panel-title"><div><span class="panel-kicker">ANALYSIS PIPELINE</span><h3>From waveform to genre</h3></div><span class="pipeline-status">4 STEPS</span></div>
+              <div class="pipeline"><div class="pipeline-step"><div class="step-symbol cyan-bg">◖</div><div class="step-copy"><b>Audio input</b><small>WAV file · up to 30 sec</small></div><span class="step-index">01</span></div><div class="connector"><i></i></div><div class="pipeline-step"><div class="step-symbol purple-bg">⌁</div><div class="step-copy"><b>Feature extraction</b><small>Librosa · 70 audio features</small></div><span class="step-index">02</span></div><div class="connector"><i></i></div><div class="pipeline-step"><div class="step-symbol blue-bg">✳</div><div class="step-copy"><b>Random Forest</b><small>300 estimators · 10 classes</small></div><span class="step-index">03</span></div><div class="connector"><i></i></div><div class="pipeline-step"><div class="step-symbol amber-bg">◫</div><div class="step-copy"><b>Top 3 predictions</b><small>Genre scores returned by API</small></div><span class="step-index">04</span></div></div>
+              <div class="pipeline-caption"><span>FEATURE SPACE</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>70</b></div>
+            </article>
+          </div>
+        </section>
+        <section class="section-block" id="predictions"><div class="section-heading"><div><div class="eyebrow">02 / CLASSIFIER OUTPUT</div><h2>Prediction insights</h2></div><span class="section-note muted-note">Live results appear after API connection</span></div>
+          <div class="prediction-grid"><article class="panel result-empty"><div class="empty-visual"><div class="empty-ring ring-one"></div><div class="empty-ring ring-two"></div><div class="empty-note">♪</div><div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div></div><span class="panel-kicker">YOUR NEXT DISCOVERY</span><h3>Results will find their rhythm here</h3><p>Choose a WAV track and connect a Flask API to see its predicted genre and confidence scores.</p><a href="#api-info" class="text-link">View API setup <span>↘</span></a></article>
+            <article class="panel prediction-placeholder"><div class="panel-title"><div><span class="panel-kicker">TOP MATCHES</span><h3>Genre confidence</h3></div><span class="round-icon violet">✳</span></div><div class="placeholder-lock"><span>⌁</span><b>Awaiting analysis</b><small>Confidence bars are generated from model output.</small></div><div class="confidence-list"><div><span>01</span><i></i><small>—</small></div><div><span>02</span><i></i><small>—</small></div><div><span>03</span><i></i><small>—</small></div></div></article>
+            <article class="panel audio-summary"><div class="panel-title"><div><span class="panel-kicker">AUDIO PROFILE</span><h3>Track overview</h3></div><span class="round-icon blue">◉</span></div><div class="summary-placeholder"><div class="summary-art">♫</div><div><b>No track analyzed</b><small>Summary data will show here</small></div></div><div class="summary-facts"><div><span>Duration</span><b>—</b></div><div><span>Sample rate</span><b>—</b></div><div><span>File type</span><b>WAV</b></div></div><div class="summary-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article></div>
+        </section>
+        <section class="section-block" id="analytics"><div class="section-heading"><div><div class="eyebrow">03 / DATA LANDSCAPE</div><h2>Dataset &amp; analytics</h2></div><span class="section-note">GTZAN benchmark · 10 genre classes</span></div>
+          <div class="analytics-grid"><article class="panel genre-panel"><div class="panel-title"><div><span class="panel-kicker">CLASS DISTRIBUTION</span><h3>10 genres, one soundscape</h3></div><span class="chart-tag">GTZAN</span></div><div class="genre-chart-wrap"><div class="donut" role="img" aria-label="GTZAN dataset genres; 10 classes of 100 tracks each in the source dataset"><div><strong>10</strong><small>GENRES</small></div></div><div class="legend" id="genreLegend"></div></div><div class="chart-foot"><span class="status-dot"></span>Source dataset: 1,000 tracks; 999 usable in this project</div></article>
+            <article class="panel split-panel"><div class="panel-title"><div><span class="panel-kicker">TRAIN / TEST SPLIT</span><h3>Evaluation sample</h3></div><span class="round-icon amber">◷</span></div><div class="split-total"><strong>999</strong><span>usable audio files</span></div><div class="split-bar"><i></i></div><div class="split-legend"><div><span><i class="train-dot"></i>Training</span><b>799 <small>80%</small></b></div><div><span><i class="test-dot"></i>Testing</span><b>200 <small>20%</small></b></div></div><div class="split-foot"><span>Stratified split</span><span>Random state 42</span></div></article>
+            <article class="panel features-panel"><div class="panel-title"><div><span class="panel-kicker">SIGNAL REPRESENTATION</span><h3>70 features extracted</h3></div><span class="round-icon cyan">⌘</span></div><div class="feature-bars"><div><span>MFCC coefficients <b>20</b></span><i><em style="--w:100%"></em></i></div><div><span>Chroma features <b>12</b></span><i><em style="--w:60%"></em></i></div><div><span>Spectral &amp; rhythm <b>38</b></span><i><em style="--w:88%"></em></i></div></div><div class="feature-chips"><span>MFCC</span><span>Chroma</span><span>RMS</span><span>Zero crossing</span><span>Spectral</span></div><p class="tiny-note">Feature groups reflect the extraction pipeline; counts are grouped for display.</p></article>
+          </div>
+        </section>
+        <section class="section-block" id="performance"><div class="section-heading"><div><div class="eyebrow">04 / MODEL EVALUATION</div><h2>Performance, in context</h2></div><span class="section-note"><span class="status-dot"></span> Held-out test set · n = 200</span></div>
+          <div class="performance-grid"><article class="panel accuracy-panel"><div class="panel-title"><div><span class="panel-kicker">OVERALL TEST ACCURACY</span><h3>Random Forest classifier</h3></div><span class="chart-tag">TEST SET</span></div><div class="accuracy-content"><div class="accuracy-ring"><div><strong>68.5<small>%</small></strong><span>ACCURACY</span></div></div><div class="accuracy-copy"><h4>A strong starting signal.</h4><p>Correctly classified around 137 of 200 held-out tracks. Scores reflect this project’s test split.</p><div class="metric-line"><span>Training files</span><b>799</b></div><div class="metric-line"><span>Testing files</span><b>200</b></div><div class="metric-line"><span>Model</span><b>Random Forest</b></div></div></div></article>
+            <article class="panel recall-panel"><div class="panel-title"><div><span class="panel-kicker">PER-GENRE RECALL</span><h3>Where the model listens best</h3></div><span class="chart-tag">CLASSIFICATION REPORT</span></div><div class="recall-chart" id="recallChart"></div><div class="recall-foot"><span>Recall = share of genre tracks correctly found</span><b>0–100%</b></div></article>
+          </div>
+          <article class="panel confusion-panel"><div class="panel-title"><div><span class="panel-kicker">ERROR PROFILE</span><h3>Confusion matrix</h3></div><span class="chart-tag">SAVED MODEL EVALUATION</span></div><div class="confusion-content"><img src="./assets/confusion_matrix.png" alt="Confusion matrix for the 10 music genres in the model test set"><div><h4>See the full classification pattern.</h4><p>Rows show true genres and columns show predicted genres. The matrix is the saved evaluation from the project’s held-out test set.</p><span class="matrix-key"><i></i> More samples <i></i> Fewer samples</span></div></div></article>
+        </section>
+        <section class="section-block" id="about"><div class="section-heading"><div><div class="eyebrow">05 / PROJECT NOTES</div><h2>Built to hear the difference</h2></div></div>
+          <div class="about-grid"><article class="panel about-copy"><span class="panel-kicker">PROJECT OVERVIEW</span><h3>Turning audio signals into genre insight.</h3><p>An end-to-end machine learning application that extracts acoustic features from audio and classifies tracks across ten GTZAN genres. The model uses a Random Forest classifier trained on a stratified 80/20 split.</p><div class="genre-tags"><span>Blues</span><span>Classical</span><span>Country</span><span>Disco</span><span>Hip-hop</span><span>Jazz</span><span>Metal</span><span>Pop</span><span>Reggae</span><span>Rock</span></div></article>
+            <article class="panel stack-panel"><div class="panel-title"><div><span class="panel-kicker">TECHNOLOGY STACK</span><h3>Under the hood</h3></div><span class="round-icon violet">⌘</span></div><div class="stack-list"><div><span class="stack-glyph py">Py</span><div><b>Python</b><small>Model and feature pipeline</small></div></div><div><span class="stack-glyph fl">F</span><div><b>Flask</b><small>Audio upload and prediction API</small></div></div><div><span class="stack-glyph li">L</span><div><b>Librosa</b><small>Audio feature extraction</small></div></div><div><span class="stack-glyph sk">Sk</span><div><b>Scikit-learn</b><small>Random Forest classification</small></div></div><div><span class="stack-glyph js">&lt;/&gt;</span><div><b>HTML · CSS · JavaScript</b><small>Static GitHub Pages showcase</small></div></div><div><span class="stack-glyph np">∑</span><div><b>NumPy · Pandas</b><small>Feature data preparation</small></div></div></div></article>
+          </div>
+          <article class="panel api-banner" id="api-info"><div class="api-spark">⌘</div><div><span class="panel-kicker">READY FOR A LIVE CONNECTION</span><h3>Connect a separately hosted Flask API when you’re ready.</h3><p>GitHub Pages serves this dashboard as static files. The trained model runs only on a Python server.</p></div><span class="api-badge"><i></i> API NOT CONFIGURED</span></article>
+        </section>
+        <footer class="footer"><span class="brand-mini"><span class="brand-mark"><i></i><i></i><i></i><i></i></span> SONORA</span><span>Music Genre Classifier <i>·</i> Suthesi, AI &amp; ML Engineer</span><a href="https://github.com/suthesi-ai/Music-Genre-Classifier" target="_blank" rel="noreferrer">Project repository ↗</a></footer>
+      </div>
+    </main>
+  </div>
+  <script src="./assets/dashboard.js" defer></script>
+</body>
+</html>
