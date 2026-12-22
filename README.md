@@ -50,3 +50,11 @@ Ensure you have Python 3.9+ installed.
 ### 2. Install Dependencies
 ```bash
 pip install flask pandas numpy librosa scikit-learn joblib
+```
+
+### 3. Start the app on Windows
+Double-click [`Start Music Genre Classifier.bat`](Start%20Music%20Genre%20Classifier.bat) to start Flask and open the app in your browser. The launcher uses the project's `.venv` Python environment.
+
+## Static GitHub Pages Showcase
+
+The polished static dashboard is in [`docs/`](docs/). Configure GitHub Pages to deploy from the `main` branch and `/docs` folder. This keeps the published website separate from the Flask server, trained model, and dataset. The audio player previews local WAV files; live classification remains unavailable until a separately hosted Flask API is configured in `docs/assets/dashboard.js`.

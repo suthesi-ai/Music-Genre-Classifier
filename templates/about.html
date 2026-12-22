@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}About · Music Genre Classifier{% endblock %}
+{% block content %}
+<section class="page-intro"><span class="eyebrow"><i></i> ABOUT THE PROJECT</span><h1>Sound, shaped into <span>signals</span></h1><p>This project turns a short audio clip into a set of measurable sound features, then uses a trained model to estimate its genre.</p></section>
+<section class="about-flow"><article class="flow-step"><span>01</span><div class="flow-icon">⇧</div><h2>Choose a clip</h2><p>Select a WAV file under 20 MB. A short, clear sample gives the model sound to analyse.</p></article><div class="flow-line" aria-hidden="true">···························</div><article class="flow-step"><span>02</span><div class="flow-icon cyan">≋</div><h2>Extract sound features</h2><p>The app measures patterns such as MFCCs, rhythm energy, and spectral properties.</p></article><div class="flow-line" aria-hidden="true">···························</div><article class="flow-step"><span>03</span><div class="flow-icon blue">◈</div><h2>See the estimate</h2><p>Review the leading genre and the model’s top three score estimates.</p></article></section>
+<section class="about-callout"><div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Give a song a new perspective.</h2></div><a class="button primary" href="{{ url_for('predict') }}">Try a prediction <span>↗</span></a></section>
+{% endblock %}

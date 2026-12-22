@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Profile · Music Genre Classifier{% endblock %}
+{% block content %}
+<section class="page-intro"><span class="eyebrow"><i></i> MODEL PROFILE</span><h1>Meet the <span>classifier</span></h1><p>A Random Forest model trained to recognise musical patterns across ten genres.</p></section>
+<section class="profile-layout"><div class="profile-main"><div class="profile-mark">◈</div><span class="eyebrow">AUDIO CLASSIFICATION MODEL</span><h2>Random Forest</h2><p>The model compares extracted audio features and returns its strongest genre matches for each clip.</p><div class="stats-grid"><div><strong>300</strong><span>decision trees</span></div><div><strong>70</strong><span>audio features</span></div><div><strong>10</strong><span>genre classes</span></div></div></div><aside class="profile-side"><span class="eyebrow">SUPPORTED GENRES</span><div class="profile-genre-list">{% for genre in genres %}<span>{{ '%02d'|format(loop.index) }} <b>{{ genre }}</b><i>↗</i></span>{% endfor %}</div></aside></section>
+<p class="accuracy-note">Evaluation note: the saved training report records 68.5% accuracy on a 200-track test split. Results vary by audio clip.</p>
+{% endblock %}
